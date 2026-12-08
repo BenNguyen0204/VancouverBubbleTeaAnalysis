@@ -1,0 +1,20 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Mật khẩu / cấu hình
+.env
+
+# Dữ liệu (file lớn, ai cũng tải lại được)
+data/raw/
+data/clean/*.csv
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+
+# File tạm của Power BI
+dashboard/*.tmp
+~$*
