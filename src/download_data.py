@@ -11,7 +11,6 @@ DATASETS = [
     "business-licences",
 ]
 
-
 def download(dataset_id: str) -> None:
     url = f"{BASE_URL}/{dataset_id}/exports/csv"
     out_path = RAW_DIR / f"{dataset_id}.csv"
@@ -25,7 +24,6 @@ def download(dataset_id: str) -> None:
 
     size_mb = out_path.stat().st_size / 1024 / 1024
     print(f"  Saved {out_path.name} ({size_mb:.1f} MB)")
-
 
 if __name__ == "__main__":
     RAW_DIR.mkdir(parents=True, exist_ok=True)

@@ -18,7 +18,7 @@ Full write-up: [docs/report.md](docs/report.md)
 ## Approach
 
 1. **Combined** pre- and post-2024 licence data, mapping 181 historic business categories to the City's 94 streamlined categories introduced in May 2024.
-2. **Identified** bubble tea shops by matching names against keywords and known chains, then verified by hand. <!-- TODO: add precision -->
+2. **Identified** bubble tea shops by matching names against keywords and known chains, reviewed every match by hand (<!-- TODO -->% precision), and checked coverage against a sample of shops on Google Maps (<!-- TODO -->% recall).
 3. **Estimated survival** from the first and last year each shop held a licence.
 4. **Measured transit access** as distance to the nearest SkyTrain station (GeoPandas).
 5. **Scored neighbourhoods** on young-adult population, competition, survival and transit access, with a sensitivity check on the weights.
@@ -37,7 +37,7 @@ Contains information licensed under the Open Government Licence – Vancouver.
 
 ## Tech Stack
 
-Python (pandas, GeoPandas, matplotlib) · PostgreSQL · Power BI
+Python (pandas, GeoPandas, matplotlib) · Jupyter · PostgreSQL · Power BI
 
 ## How to Run
 
@@ -52,23 +52,39 @@ pip install -r requirements.txt
 ```
 
 1. Copy `.env.example` to `.env` and add your PostgreSQL password.
-2. Run the pipeline:
+2. Download the data and create the database:
    ```bash
-   python src/download_data.py   # downloads datasets into data/raw/
-   python src/setup_db.py        # creates the database
-   python src/clean.py           # cleans data and loads it into PostgreSQL
+   python src/download_data.py
+   python src/setup_db.py
    ```
-3. Explore `notebooks/` and `sql/`, or open `dashboard/bubble_tea.pbix` in Power BI.
+3. Find bubble tea shops (or open the notebook and click Run All):
+   ```bash
+   python src/run.py 02     # writes review files to data/labels/
+   ```
+4. Fill in `y`/`n` in `data/labels/review_matches.csv` and `data/labels/review_possible_misses.csv`, then:
+   ```bash
+   python src/run.py 03     # builds data/clean/bubble_tea_licences.csv
+   python src/run.py 04     # checks recall against data/labels/recall_check.csv
+   ```
+
+The labels used in this project are already in `data/labels/`, so step 4 can be run straight away.
 
 ## Project Structure
 
 ```
-├── data/          # raw and cleaned data (not committed)
-├── notebooks/     # exploration and analysis
-├── sql/           # analysis queries
-├── src/           # download, setup and cleaning scripts
-├── dashboard/     # Power BI file and screenshots
-└── docs/          # full report
+├── data/
+│   ├── raw/          # downloaded datasets (not committed)
+│   ├── clean/        # generated outputs (not committed)
+│   └── labels/       # my y/n review labels and recall sample (committed)
+├── notebooks/
+│   ├── 01_explore         # first look at the licence data
+│   ├── 02_make_review     # find shops by name, write review files
+│   ├── 03_build_list      # build the final shop list from my labels
+│   └── 04_check_recall    # check the list against Google Maps
+├── sql/              # analysis queries
+├── src/              # download, database setup, notebook runner
+├── dashboard/        # Power BI file and screenshots
+└── docs/             # full report and project notes
 ```
 
 ---
