@@ -4,17 +4,17 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Mật khẩu / cấu hình
+# Passwords and local config
 .env
 
-# Dữ liệu (file lớn, ai cũng tải lại được)
+# Data (large files, re-downloadable)
 data/raw/
 data/clean/*.csv
 
-# Hệ điều hành
+# OS files
 .DS_Store
 Thumbs.db
 
-# File tạm của Power BI
+# Power BI temp files
 dashboard/*.tmp
 ~$*

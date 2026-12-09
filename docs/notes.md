@@ -22,11 +22,11 @@
 - Added brands missing from the first keyword list after checking Google Maps (ChunFunHow, NUTTEA, CHAYAN, SWEET7, "bubble teahouse").
 - Rule: counts if bubble tea is the main product. Unsure → n.
 
-### Results (TODO: update after my own review)
-- **Precision:** __/__ (__%).
-- **Possible misses:** __ "tea" shops reviewed, __ added.
-- **Recall:** __/__ (__%), on shops not used to build the keyword list.
-- **Final list:** __ shops, __ shop-year rows.
+### Results
+- **Precision:** 124/126 (98%). Only 2 keyword matches were not bubble tea shops.
+- **Possible misses:** 99 "tea" shops reviewed, 11 added.
+- **Recall:** 7/10 (70%) on a Google Maps sample not used to build the keyword list. Small sample, so this is a rough estimate.
+- **Final list:** 135 shops, 674 shop-year rows.
 
 ### Notes for Phase 3–4
 - Some shops have 2 licences in one year (one cancelled, one issued) → count DISTINCT shop_key, not rows.

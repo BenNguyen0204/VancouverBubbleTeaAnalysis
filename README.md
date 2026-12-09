@@ -66,6 +66,7 @@ pip install -r requirements.txt
    python src/run.py 03     # builds data/clean/bubble_tea_licences.csv
    python src/run.py 04     # checks recall against data/labels/recall_check.csv
    ```
+   Re-run both (`python src/run.py 03 04`) after changing any label.
 
 The labels used in this project are already in `data/labels/`, so step 4 can be run straight away.
 
