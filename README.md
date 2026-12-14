@@ -1,93 +1,64 @@
-# Steeped in Data: Where Should Vancouver's Next Bubble Tea Shop Open?
+# Vancouver Bubble Tea Market Analysis
 
-A site-selection analysis using 13 years of City of Vancouver business licence data, census demographics and SkyTrain locations to find the neighbourhoods where a new bubble tea shop is most likely to succeed.
+I pulled every City of Vancouver business licence from 2013 to 2026 (about 990K rows), found the bubble tea shops by name, and checked the list by hand. Next I'm comparing shop counts by neighbourhood with census data.
 
-![Dashboard](dashboard/dashboard.png)
-<!-- TODO: add dashboard screenshot -->
+Still in progress.
 
-## Key Findings
+Stack: Python (requests, pandas), Jupyter.
 
-<!-- TODO: replace with real results -->
-- **Recommendation:** open in **[A]**, **[B]** or **[C]**.
-- Bubble tea shops grew from **[X]** in 2013 to **[Y]** in 2026.
-- Shops within 400 m of SkyTrain had **[X]%** higher 3-year survival.
-- **[D]** looks attractive but is saturated, with **[X]** shops per 10,000 residents.
+## Questions
 
-Full write-up: [docs/report.md](docs/report.md)
+I'm treating this as if I were helping someone decide where to open a new bubble tea shop:
 
-## Approach
+- How many bubble tea shops does Vancouver have, and how has that changed since 2013?
+- How long do shops usually stay open?
+- Which neighbourhoods have a lot of young people but not many shops?
 
-1. **Combined** pre- and post-2024 licence data, mapping 181 historic business categories to the City's 94 streamlined categories introduced in May 2024.
-2. **Identified** bubble tea shops by matching names against keywords and known chains, reviewed every match by hand (<!-- TODO -->% precision), and checked coverage against a sample of shops on Google Maps (<!-- TODO -->% recall).
-3. **Estimated survival** from the first and last year each shop held a licence.
-4. **Measured transit access** as distance to the nearest SkyTrain station (GeoPandas).
-5. **Scored neighbourhoods** on young-adult population, competition, survival and transit access, with a sensitivity check on the weights.
+The first one is answered below. The other two are next.
 
-**Limitations:** closures are inferred from licence renewals, shops are classified by name, and rent and foot-traffic data are not publicly available.
+## What I found so far
+
+- The final list has 135 shops. The number open each year went from 11 in 2013 to a peak of 69 in 2019, and has been slowly dropping since (54 in 2026).
+
+  | 2013 | 2015 | 2017 | 2019 | 2021 | 2023 | 2025 | 2026 |
+  |---|---|---|---|---|---|---|---|
+  | 11 | 20 | 41 | 69 | 67 | 63 | 59 | 54 |
+
+- 124 of the 126 keyword matches were real bubble tea shops (98% precision). I also went through 99 shops with "tea" in the name that the keywords missed and added 11.
+- I checked 10 shops from Google Maps that I hadn't used to build the keywords, and 7 were in my list. That's a small sample, so it's a rough number.
+
+The main caveats: shops whose names don't mention tea or a known brand get missed, so counts are probably a bit low, and the keywords lean towards newer brands, which could make the early growth look bigger than it was. More in [docs/notes.md](docs/notes.md).
+
+## How it's built
+
+- `src/download_data.py` downloads the licence data and local area boundaries from the City's Open Data API into `data/raw/`.
+- `notebooks/01_explore` is where I looked at the data first. The City split its licence data in 2024 into an old file (2013 to May 2024) and a new one (2024 onward). 2024 is in both, so I keep one row per licence number per year.
+- `notebooks/02_make_review` keeps restaurant and limited-service food licences and searches business and trade names for chain names (Gong Cha, Chatime, The Alley...) and keywords like "bubble tea" or "boba". Licence numbers change every year, so each shop is tracked by its name and cleaned-up address. It writes review files to `data/labels/`.
+- I filled in y/n for every shop in those files by hand.
+- `notebooks/03_build_list` builds the final list from my labels and calculates precision.
+- `notebooks/04_check_recall` checks the list against the Google Maps sample in `data/labels/recall_check.csv`.
+
+## Running it
+
+```bash
+git clone https://github.com/BenNguyen0204/VancouverBubbleTeaAnalysis.git
+cd VancouverBubbleTeaAnalysis
+pip install -r requirements.txt
+python src/download_data.py
+```
+
+Then run the notebooks in order (01 to 04). My labels are already in `data/labels/`, so you don't need to label anything yourself.
 
 ## Data
 
-| Dataset | Source |
-|---|---|
-| Business licences (2013–2024, 2024–present) | [City of Vancouver Open Data](https://opendata.vancouver.ca/explore/dataset/business-licences/) |
-| Census local area profiles, local area boundaries | [City of Vancouver Open Data](https://opendata.vancouver.ca/) |
-| Transit stops (GTFS) | [TransLink](https://www.translink.ca/about-us/doing-business-with-translink/app-developer-resources/gtfs/gtfs-data) |
+- [Business licences](https://opendata.vancouver.ca/explore/dataset/business-licences/), 2013–2024 and 2024–present, City of Vancouver Open Data
+- [Local area boundaries](https://opendata.vancouver.ca/explore/dataset/local-area-boundary/), City of Vancouver Open Data
 
 Contains information licensed under the Open Government Licence – Vancouver.
 
-## Tech Stack
+## Next
 
-Python (pandas, GeoPandas, matplotlib) · Jupyter · PostgreSQL · Power BI
-
-## How to Run
-
-Requires Python 3.10+ and PostgreSQL 14+.
-
-```bash
-git clone https://github.com/BenNguyen0204/vancouver-bubble-tea-analysis.git
-cd vancouver-bubble-tea-analysis
-python -m venv venv
-.\venv\Scripts\Activate.ps1        # macOS/Linux: source venv/bin/activate
-pip install -r requirements.txt
-```
-
-1. Copy `.env.example` to `.env` and add your PostgreSQL password.
-2. Download the data and create the database:
-   ```bash
-   python src/download_data.py
-   python src/setup_db.py
-   ```
-3. Find bubble tea shops (or open the notebook and click Run All):
-   ```bash
-   python src/run.py 02     # writes review files to data/labels/
-   ```
-4. Fill in `y`/`n` in `data/labels/review_matches.csv` and `data/labels/review_possible_misses.csv`, then:
-   ```bash
-   python src/run.py 03     # builds data/clean/bubble_tea_licences.csv
-   python src/run.py 04     # checks recall against data/labels/recall_check.csv
-   ```
-   Re-run both (`python src/run.py 03 04`) after changing any label.
-
-The labels used in this project are already in `data/labels/`, so step 4 can be run straight away.
-
-## Project Structure
-
-```
-├── data/
-│   ├── raw/          # downloaded datasets (not committed)
-│   ├── clean/        # generated outputs (not committed)
-│   └── labels/       # my y/n review labels and recall sample (committed)
-├── notebooks/
-│   ├── 01_explore         # first look at the licence data
-│   ├── 02_make_review     # find shops by name, write review files
-│   ├── 03_build_list      # build the final shop list from my labels
-│   └── 04_check_recall    # check the list against Google Maps
-├── sql/              # analysis queries
-├── src/              # download, database setup, notebook runner
-├── dashboard/        # Power BI file and screenshots
-└── docs/             # full report and project notes
-```
-
----
-
-**Ben Nguyen** · Software Systems, SFU · [GitHub](https://github.com/BenNguyen0204) · [LinkedIn](https://linkedin.com/in/bennguyen0204)
+- [ ] Match each shop to one of Vancouver's 22 local areas using its coordinates (the old file has no neighbourhood column)
+- [ ] Work out how long shops stay open from their first and last licence year
+- [ ] Add young-adult population per area from the census and compare shops per 10,000 young residents
+- [ ] Map the results
