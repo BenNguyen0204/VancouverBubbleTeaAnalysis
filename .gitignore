@@ -18,3 +18,9 @@ Thumbs.db
 # Power BI temp files
 dashboard/*.tmp
 ~$*
+
+# Data (large files, re-downloadable)
+data/raw/*
+data/clean/*
+!data/raw/.gitkeep
+!data/clean/.gitkeep
