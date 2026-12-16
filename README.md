@@ -4,7 +4,7 @@ I pulled every City of Vancouver business licence from 2013 to 2026 (about 990K 
 
 ![Map of bubble tea shops per 10,000 young people](docs/map.png)
 
-Stack: Python (requests, pandas, GeoPandas, matplotlib), Jupyter.
+Stack: Python (requests, pandas, GeoPandas, matplotlib), Jupyter, Power BI.
 
 ## Questions
 
@@ -41,6 +41,12 @@ I'm treating this as if I were helping someone decide where to open a new bubble
 - 124 of the 126 keyword matches were real bubble tea shops (98% precision). I also went through 99 shops with "tea" in the name that the keywords missed and added 11.
 - I checked 10 shops from Google Maps that I hadn't used to build the keywords, and 7 were in my list. That's a small sample, so it's a rough number.
 
+## Dashboard
+
+![Power BI dashboard](docs/dashboard.png)
+
+Open `dashboard/BubbleTea.pbip` in Power BI Desktop and click **Refresh now**. If it asks how to sign in to GitHub, choose **Anonymous**. It reads the two result files in `data/clean/` from this repo, so you don't need to run the notebooks first.
+
 ## Caveats
 
 - Shops whose names don't mention tea or a known brand get missed, so counts are probably a bit low. The keywords also lean towards newer brands, which could make the early growth look bigger than it was.
@@ -62,6 +68,7 @@ More in [docs/notes.md](docs/notes.md).
 - `notebooks/06_survival` works out 3-year survival from each shop's first and last licensed year. Shops from 2013 are left out because the data starts there and I can't tell when they opened.
 - `notebooks/07_census` adds up the population aged 15 to 34 for each area and ranks the areas. The City hasn't published a 2021 census file by local area, so I added up Statistics Canada's small census areas. My total is 662,789, against the official 662,248.
 - `notebooks/08_map` draws the map and charts in `docs/`.
+- `dashboard/` is the Power BI project: two tables (shops and areas) joined on area, and four DAX measures. I checked its numbers against the notebooks.
 
 ## Running it
 
@@ -73,6 +80,8 @@ python src/download_data.py
 ```
 
 Then run the notebooks in order (01 to 08), or run `python src/run.py 02 03 04 05 06 07 08`. My labels are already in `data/labels/`, so you don't need to label anything yourself.
+
+The dashboard reads the data from GitHub, so new results only show up there after `data/clean/shops_with_areas.csv` and `data/clean/area_summary.csv` are pushed.
 
 ## Data
 

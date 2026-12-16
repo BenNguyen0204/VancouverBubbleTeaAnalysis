@@ -1,0 +1,49 @@
+table areas
+
+	column area
+		dataType: string
+		summarizeBy: none
+		sourceColumn: area
+
+	column population
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: population
+
+	column young
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: young
+
+	column opened
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: opened
+
+	column survived
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: survived
+
+	column score
+		dataType: double
+		summarizeBy: none
+		sourceColumn: score
+
+	column small_sample
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: small_sample
+
+	partition areas = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/BenNguyen0204/VancouverBubbleTeaAnalysis/main/data/clean/area_summary.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Columns = Table.SelectColumns(Headers, {"area", "population", "young", "opened", "survived", "score", "small_sample"}),
+					Types = Table.TransformColumnTypes(Columns, {{"area", type text}, {"population", Int64.Type}, {"young", Int64.Type}, {"opened", Int64.Type}, {"survived", Int64.Type}, {"score", type number}, {"small_sample", type logical}}, "en-US")
+				in
+					Types

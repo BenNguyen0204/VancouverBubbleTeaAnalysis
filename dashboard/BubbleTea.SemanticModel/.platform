@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BubbleTea"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e762b702-d535-52d6-a41d-85684e89e0f9"
+  }
+}

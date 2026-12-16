@@ -1,0 +1,23 @@
+﻿area,population,young,shops,per_10k,opened,survived,rate,score,small_sample
+Arbutus Ridge,15083,3995,0,0.0,1,1,1.0,10.5,True
+Downtown,70556,25495,10,3.9,23,17,0.74,7.3,False
+Dunbar-Southlands,22233,6405,0,0.0,0,0,,9.5,True
+Fairview,33969,10430,2,1.9,5,3,0.6,13.0,False
+Grandview-Woodland,28730,8530,1,1.2,2,1,0.5,10.3,True
+Hastings-Sunrise,34902,9785,0,0.0,5,3,0.6,10.8,False
+Kensington-Cedar Cottage,50159,14975,3,2.0,2,1,0.5,8.7,True
+Kerrisdale,14635,4030,2,5.0,5,2,0.4,20.0,False
+Killarney,33539,8950,3,3.4,4,4,1.0,12.0,True
+Kitsilano,43938,14725,1,0.7,4,2,0.5,7.3,True
+Marpole,28182,8860,1,1.1,6,4,0.67,12.0,False
+Mount Pleasant,37091,13740,2,1.5,5,4,0.8,6.0,False
+Oakridge,14612,4225,2,4.7,3,1,0.33,15.3,True
+Renfrew-Collingwood,54232,17220,5,2.9,5,5,1.0,5.7,False
+Riley Park,23682,6680,2,3.0,4,3,0.75,13.0,True
+Shaughnessy,8034,2175,1,4.6,1,0,0.0,17.0,True
+South Cambie,9846,3060,0,0.0,0,0,,11.5,True
+Strathcona,13783,3410,0,0.0,0,0,,11.2,True
+Sunset,36298,11605,3,2.6,5,3,0.6,13.3,False
+Victoria-Fraserview,30070,8055,0,0.0,0,0,,8.8,True
+West End,45786,15805,6,3.8,13,8,0.62,12.7,False
+West Point Grey,13429,3925,2,5.1,1,1,1.0,17.0,True

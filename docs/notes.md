@@ -43,6 +43,12 @@
 - Ranking: average rank of young population, shops per 10,000 and survival. Small samples get the city survival rate. Then keep only areas with fewer shops than the city average and more young people than the median.
 - 2 of the 3 recall misses (Milk & Sugar, M Cha Bar) are in Renfrew-Collingwood, so it has even more shops than the map shows.
 
+## Phase 5: Power BI dashboard
+- Tables: shops (one row per shop per year) and areas (one row per area), joined on area.
+- Measures: Licensed Shops, Open Shops, Shops per 10k, Survival 3y. All match the notebooks (46 open, 2.2 per 10,000, 67%).
+- Reads the CSVs from GitHub, not from my computer, so anyone can refresh it.
+- Azure Maps needs a Microsoft sign-in → used a scatter chart instead; the map is in the README.
+
 ## Lessons
 - Check what a status or empty date means before counting rows.
 - Review files kept in two folders drifted apart → labels now live only in data/labels/.

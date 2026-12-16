@@ -7,20 +7,17 @@ __pycache__/
 # Passwords and local config
 .env
 
-# Data (large files, re-downloadable)
+# Data (large files, re-downloadable). The two files the dashboard reads are kept.
 data/raw/
-data/clean/*.csv
+data/clean/*
+!data/clean/shops_with_areas.csv
+!data/clean/area_summary.csv
+
+# Power BI local cache and settings
+**/.pbi/
+*.tmp
+~$*
 
 # OS files
 .DS_Store
 Thumbs.db
-
-# Power BI temp files
-dashboard/*.tmp
-~$*
-
-# Data (large files, re-downloadable)
-data/raw/*
-data/clean/*
-!data/raw/.gitkeep
-!data/clean/.gitkeep
