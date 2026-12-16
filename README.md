@@ -1,6 +1,6 @@
 # Vancouver Bubble Tea Market Analysis
 
-I pulled every City of Vancouver business licence from 2013 to 2026 (about 990K rows), found the bubble tea shops by name, and checked the list by hand. Then I matched each shop to a neighbourhood and compared shop counts with the 2021 Census.
+I pulled every City of Vancouver business licence from 2013 to 2026 (about 990K rows), found the bubble tea shops by name, and checked the list by hand. Then I matched each shop to a neighbourhood and compared shop counts with the 2021 Census. I also wrote a short [report](docs/insights_report.pdf) with what I found.
 
 ![Map of bubble tea shops per 10,000 young people](docs/map.png)
 
@@ -54,7 +54,7 @@ Open `dashboard/BubbleTea.pbip` in Power BI Desktop and click **Refresh now**. I
 - A shop that changes owner counts as one closing and one opening, so real survival is probably higher than 67%.
 - I only count young people who live in an area, not those who work, study or shop there. Rent isn't included either.
 
-More in [docs/notes.md](docs/notes.md).
+The [report](docs/insights_report.pdf) has the full write-up, and [docs/notes.md](docs/notes.md) has the technical notes.
 
 ## How it's built
 
